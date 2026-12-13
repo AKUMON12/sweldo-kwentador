@@ -291,7 +291,7 @@ input::placeholder {
     font-size: 13px;
 }
 
-input[type="text"] {
+input.date-list-input {
     flex: 1;
     min-width: 210px;
 }

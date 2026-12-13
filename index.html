@@ -54,7 +54,7 @@
                     <label for="dailyRate">Step 1: Enter Daily rate (₱):</label>
                     <span class="field-hint">Change this if your daily rate is different from ₱597.70</span>
                 </div>
-                <input type="number" id="dailyRate" class="short" value="597.70" min="0" step="0.01">
+                <input type="text" inputmode="decimal" id="dailyRate" class="short numeric-decimal" value="597.70">
             </div>
 
             <!-- STEP 2: 15th Pay Period Input -->
@@ -66,17 +66,17 @@
                 <div class="cutoff-content">
                     <div class="input-row">
                         <label for="dates15">15th day (26th day - 10th day):</label>
-                        <input type="text" id="dates15" placeholder="e.g. 26 [Space] 27 [Space] 1 [Space]..." autofocus>
+                        <input type="text" inputmode="numeric" id="dates15" class="date-list-input" placeholder="e.g. 26 [Space] 27 [Space] 1 [Space]..." autofocus>
                     </div>
                     <p class="field-hint">Type only the dates you had duty (no weekends/holidays). Press <strong>Spacebar</strong> after each number.</p>
 
                     <div class="input-row">
                         <label for="tax15">Enter tax deduction (₱):</label>
-                        <input type="number" id="tax15" class="short" value="0" min="0" step="0.01">
+                        <input type="text" inputmode="decimal" id="tax15" class="short numeric-decimal" value="0">
                     </div>
                     <div class="input-row">
                         <label for="ot15">Overtime (hours):</label>
-                        <input type="number" id="ot15" class="short" value="0" min="0" step="0.5">
+                        <input type="text" inputmode="decimal" id="ot15" class="short numeric-decimal" value="0">
                     </div>
                 </div>
             </div>
@@ -90,17 +90,17 @@
                 <div class="cutoff-content">
                     <div class="input-row">
                         <label for="dates30">30th day (11th day - 25th day):</label>
-                        <input type="text" id="dates30" placeholder="e.g. 11 [Space] 12 [Space] 14 [Space]...">
+                        <input type="text" inputmode="numeric" id="dates30" class="date-list-input" placeholder="e.g. 11 [Space] 12 [Space] 14 [Space]...">
                     </div>
                     <p class="field-hint">Type only the dates you had duty (no weekends/holidays). Press <strong>Spacebar</strong> after each number.</p>
 
                     <div class="input-row">
                         <label for="tax30">Enter tax deduction (₱):</label>
-                        <input type="number" id="tax30" class="short" value="0" min="0" step="0.01">
+                        <input type="text" inputmode="decimal" id="tax30" class="short numeric-decimal" value="0">
                     </div>
                     <div class="input-row">
                         <label for="ot30">Overtime (hours):</label>
-                        <input type="number" id="ot30" class="short" value="0" min="0" step="0.5">
+                        <input type="text" inputmode="decimal" id="ot30" class="short numeric-decimal" value="0">
                     </div>
                 </div>
             </div>
@@ -129,175 +129,7 @@
         </div>
     </div>
 
-    <script>
-        // ==========================================
-        // 1. DEFAULT RATE & ALLOWANCE CONSTANTS
-        // (Daily rate and tax deduction are user-configurable per calculation)
-        // ==========================================
-        const DEFAULT_DAILY_RATE = 597.70; // Default starting daily rate (can be edited above)
-        const RICE_ALLOWANCE = 2000.00;    // Added only on the 30th payout
-        const OT_RATE = 93.30;             // Hourly overtime rate
-
-        // Grab references to our HTML input boxes, reset button, and output text
-        const dailyRateInput = document.getElementById('dailyRate');
-
-        const dates15Input = document.getElementById('dates15');
-        const tax15Input = document.getElementById('tax15');
-        const ot15Input = document.getElementById('ot15');
-
-        const dates30Input = document.getElementById('dates30');
-        const tax30Input = document.getElementById('tax30');
-        const ot30Input = document.getElementById('ot30');
-
-        const resetBtn = document.getElementById('resetBtn');
-        const result15Display = document.getElementById('result15');
-        const result30Display = document.getElementById('result30');
-        const resultTotalDisplay = document.getElementById('resultTotal');
-
-        // ==========================================
-        // 2. AUTO-COMMA FORMATTER ON SPACEBAR
-        // ==========================================
-        function handleAutoComma(event) {
-            // Check if the user pressed the Spacebar (" ")
-            if (event.key === ' ') {
-                event.preventDefault(); // Stop the browser from adding a plain space
-                
-                const currentVal = event.target.value.trim();
-                
-                // Only add ", " if the box isn't empty and doesn't already end with a comma
-                if (currentVal.length > 0 && !currentVal.endsWith(',')) {
-                    event.target.value = currentVal + ', ';
-                }
-                
-                // Recalculate salary immediately
-                calculateSalary();
-            }
-        }
-
-        // ==========================================
-        // 2B. AUTO-REMOVE ZERO ON NUMERIC TYPING
-        // (Applies to Daily Rate, Tax Deduction, and Overtime)
-        // ==========================================
-        function handleAutoClearZero(event) {
-            // Only act on single-character digit keys (0-9) so navigation/control keys aren't disrupted
-            if (/^[0-9]$/.test(event.key)) {
-                const inputEl = event.target;
-                // If the box currently shows "0" (or "0.0"), clear it right before the new digit lands
-                if (inputEl.value === '0' || inputEl.value === '0.0') {
-                    inputEl.value = '';
-                }
-            }
-        }
-
-        // ==========================================
-        // 3. COUNT VALID DUTY DAYS
-        // ==========================================
-        function countDutyDays(inputString) {
-            // Split the text by commas (e.g., "26, 27, " becomes ["26", " 27", " "])
-            const parts = inputString.split(',');
-            
-            // Filter out empty spaces and keep only actual numbers
-            const validDates = parts.filter(item => {
-                const trimmed = item.trim();
-                return trimmed !== '' && !isNaN(trimmed);
-            });
-
-            // Return the total count of duty days entered
-            return validDates.length;
-        }
-
-        // ==========================================
-        // 4. MAIN SALARY CALCULATION LOGIC
-        // ==========================================
-        function calculateSalary() {
-            // Read the user-entered daily rate (defaults to 0 if blank or invalid)
-            const dailyRate = parseFloat(dailyRateInput.value) || 0;
-
-            // --- 15th Day Calculation ---
-            const days15 = countDutyDays(dates15Input.value);
-            const tax15 = parseFloat(tax15Input.value) || 0;      // Custom user tax for 15th cutoff
-            const otHours15 = parseFloat(ot15Input.value) || 0;   // Default to 0 if empty
-            
-            let salary15 = 0;
-            // Only compute if at least 1 duty day or OT hour is entered
-            if (days15 > 0 || otHours15 > 0) {
-                const raw15 = (days15 * dailyRate) + (otHours15 * OT_RATE) - tax15;
-                salary15 = Math.max(0, raw15); // Prevent negative payout display
-            }
-
-            // --- 30th Day Calculation ---
-            const days30 = countDutyDays(dates30Input.value);
-            const tax30 = parseFloat(tax30Input.value) || 0;      // Custom user tax for 30th cutoff
-            const otHours30 = parseFloat(ot30Input.value) || 0;
-            
-            let salary30 = 0;
-            // Only compute if at least 1 duty day or OT hour is entered
-            if (days30 > 0 || otHours30 > 0) {
-                const raw30 = (days30 * dailyRate) + RICE_ALLOWANCE + (otHours30 * OT_RATE) - tax30;
-                salary30 = Math.max(0, raw30); // Prevent negative payout display
-            }
-
-            // Combined total across both pay periods
-            const totalSalary = salary15 + salary30;
-
-            // --- Format numbers with commas (e.g., 5,987.2) and display ---
-            result15Display.textContent = formatMoney(salary15);
-            result30Display.textContent = formatMoney(salary30);
-            resultTotalDisplay.textContent = formatMoney(totalSalary);
-        }
-
-        // Helper function to format numbers with thousand-separators
-        function formatMoney(amount) {
-            return amount.toLocaleString('en-PH', {
-                minimumFractionDigits: 1,
-                maximumFractionDigits: 2
-            });
-        }
-
-        // Helper function to reset all inputs back to default state
-        function resetCalculator() {
-            dailyRateInput.value = DEFAULT_DAILY_RATE.toFixed(2);
-
-            dates15Input.value = '';
-            tax15Input.value = '0';
-            ot15Input.value = '0';
-
-            dates30Input.value = '';
-            tax30Input.value = '0';
-            ot30Input.value = '0';
-
-            calculateSalary();
-            dates15Input.focus();
-        }
-
-        // ==========================================
-        // 5. EVENT LISTENERS (LIVE UPDATES)
-        // ==========================================
-        // Listen for the Spacebar in both date inputs
-        dates15Input.addEventListener('keydown', handleAutoComma);
-        dates30Input.addEventListener('keydown', handleAutoComma);
-
-        // Listen for number keys in daily rate, tax & overtime inputs to remove default "0" automatically
-        dailyRateInput.addEventListener('keydown', handleAutoClearZero);
-        tax15Input.addEventListener('keydown', handleAutoClearZero);
-        ot15Input.addEventListener('keydown', handleAutoClearZero);
-        tax30Input.addEventListener('keydown', handleAutoClearZero);
-        ot30Input.addEventListener('keydown', handleAutoClearZero);
-
-        // Recalculate automatically whenever any input changes
-        dailyRateInput.addEventListener('input', calculateSalary);
-
-        dates15Input.addEventListener('input', calculateSalary);
-        tax15Input.addEventListener('input', calculateSalary);
-        ot15Input.addEventListener('input', calculateSalary);
-
-        dates30Input.addEventListener('input', calculateSalary);
-        tax30Input.addEventListener('input', calculateSalary);
-        ot30Input.addEventListener('input', calculateSalary);
-
-        // Reset all fields when clicking the Clear Sheet button
-        resetBtn.addEventListener('click', resetCalculator);
-    </script>
-
+    <!-- External JavaScript file -->
+    <script src="script.js"></script>
 </body>
 </html>
