@@ -19,53 +19,87 @@
         </div>
 
         <div class="sheet-body">
-            <!-- SHARED RATE INPUT: Custom Daily Rate per member -->
+
+            <!-- =========================================================
+                 SPOON-FED HOW-TO & SAMPLE SHEET REFERENCE BOX
+                 ========================================================= -->
+            <div class="guide-box">
+                <div class="guide-header">
+                    <span>PAANO GAMITIN // STEP-BY-STEP SAMPLE SHEET</span>
+                    <button type="button" class="sample-btn" id="loadSampleBtn">Fill Sample Data</button>
+                </div>
+                <div class="guide-content">
+                    <ol class="guide-steps">
+                        <li><strong>Step 1 – Daily Rate:</strong> Type your daily rate (default is <code>597.70</code>).</li>
+                        <li><strong>Step 2 – Duty Dates Only:</strong> Type the calendar day numbers you worked (skip weekends/absences) and press <strong>Spacebar</strong> after each number—commas are added automatically.</li>
+                        <li><strong>Step 3 – Tax &amp; Overtime:</strong> Enter your own tax deduction (₱) and total OT hours (₱93.30/hr) for each cutoff. Leave at <code>0</code> if none.</li>
+                        <li><strong>Step 4 – Auto-Compute:</strong> Your net payout updates live below. The <strong>30th payout</strong> automatically includes <strong>+₱2,000</strong> rice allowance.</li>
+                    </ol>
+
+                    <!-- Mini Visual Sample Sheet -->
+                    <div class="sample-preview">
+                        <div class="sample-title">EXAMPLE INPUT &amp; RESULT:</div>
+                        <div class="sample-grid">
+                            <div>• <strong>Daily rate:</strong> 597.70</div>
+                            <div>• <strong>15th Cutoff Dates:</strong> <code>26, 27, 28, 1, 2, 3, 4, 5, 7, 9, 10</code> (11 days) | Tax: <code>587.50</code> | OT: <code>0</code> → <strong>₱ 5,987.2</strong></div>
+                            <div>• <strong>30th Cutoff Dates:</strong> <code>11, 12, 14, 15, 16, 17, 18, 21, 22, 23</code> (10 days) | Tax: <code>587.50</code> | OT: <code>1</code> → <strong>₱ 7,482.8</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 1: SHARED RATE INPUT -->
             <div class="rate-bar">
-                <label for="dailyRate">Enter Daily rate (₱):</label>
+                <div class="rate-label-group">
+                    <label for="dailyRate">Step 1: Enter Daily rate (₱):</label>
+                    <span class="field-hint">Change this if your daily rate is different from ₱597.70</span>
+                </div>
                 <input type="number" id="dailyRate" class="short" value="597.70" min="0" step="0.01">
             </div>
 
-            <p class="prompt-lead">Enter estimated dates to calculate salary (press <strong>Spacebar</strong> after each date to add a comma):</p>
-
-            <!-- SECTION 1: 15th Pay Period Input -->
+            <!-- STEP 2: 15th Pay Period Input -->
             <div class="cutoff-box">
                 <div class="cutoff-titlebar">
-                    <span>1st Cutoff // 15th Payout</span>
-                    <span>26th – 10th</span>
+                    <span>Step 2 // 1st Cutoff (15th Payout)</span>
+                    <span>Covers 26th – 10th</span>
                 </div>
                 <div class="cutoff-content">
                     <div class="input-row">
                         <label for="dates15">15th day (26th day - 10th day):</label>
-                        <input type="text" id="dates15" placeholder="Type numbers &amp; press space..." autofocus>
+                        <input type="text" id="dates15" placeholder="e.g. 26 [Space] 27 [Space] 1 [Space]..." autofocus>
                     </div>
+                    <p class="field-hint">Type only the dates you had duty (no weekends/holidays). Press <strong>Spacebar</strong> after each number.</p>
+
                     <div class="input-row">
-                        <label for="tax15">Enter tax deduction:</label>
+                        <label for="tax15">Enter tax deduction (₱):</label>
                         <input type="number" id="tax15" class="short" value="0" min="0" step="0.01">
                     </div>
                     <div class="input-row">
-                        <label for="ot15">Overtime:</label>
+                        <label for="ot15">Overtime (hours):</label>
                         <input type="number" id="ot15" class="short" value="0" min="0" step="0.5">
                     </div>
                 </div>
             </div>
 
-            <!-- SECTION 2: 30th Pay Period Input -->
+            <!-- STEP 3: 30th Pay Period Input -->
             <div class="cutoff-box">
                 <div class="cutoff-titlebar">
-                    <span>2nd Cutoff // 30th Payout (+₱2,000 Rice)</span>
-                    <span>11th – 25th</span>
+                    <span>Step 3 // 2nd Cutoff (30th Payout +₱2,000 Rice)</span>
+                    <span>Covers 11th – 25th</span>
                 </div>
                 <div class="cutoff-content">
                     <div class="input-row">
                         <label for="dates30">30th day (11th day - 25th day):</label>
-                        <input type="text" id="dates30" placeholder="Type numbers &amp; press space...">
+                        <input type="text" id="dates30" placeholder="e.g. 11 [Space] 12 [Space] 14 [Space]...">
                     </div>
+                    <p class="field-hint">Type only the dates you had duty (no weekends/holidays). Press <strong>Spacebar</strong> after each number.</p>
+
                     <div class="input-row">
-                        <label for="tax30">Enter tax deduction:</label>
+                        <label for="tax30">Enter tax deduction (₱):</label>
                         <input type="number" id="tax30" class="short" value="0" min="0" step="0.01">
                     </div>
                     <div class="input-row">
-                        <label for="ot30">Overtime:</label>
+                        <label for="ot30">Overtime (hours):</label>
                         <input type="number" id="ot30" class="short" value="0" min="0" step="0.5">
                     </div>
                 </div>
@@ -73,18 +107,18 @@
 
             <hr class="tear-line">
 
-            <!-- SECTION 3: Payslip Output Display -->
+            <!-- STEP 4: Payslip Output Display -->
             <div class="output">
                 <div class="output-heading">
-                    <span>Estimated salary</span>
+                    <span>Step 4 // Estimated salary</span>
                     <span class="stamp-badge">NET ESTIMATE</span>
                 </div>
                 <div class="salary-line">
-                    <span>15th day:</span>
+                    <span>15th day payout:</span>
                     <span class="amount">₱ <span id="result15">0.0</span></span>
                 </div>
                 <div class="salary-line">
-                    <span>30th day:</span>
+                    <span>30th day payout (includes ₱2,000 rice):</span>
                     <span class="amount">₱ <span id="result30">0.0</span></span>
                 </div>
                 <div class="total-line">

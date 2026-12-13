@@ -10,10 +10,8 @@ Warm bond-paper palette, crisp ink rules, zero neon glow
     --paper-tint: #f3efe4;
     --ink-black: #191815;
     --ink-muted: #5c574c;
-    --ink-blue: #163a5f;
-    /* Ballpoint blue ink for user inputs */
-    --stamp-red: #b23225;
-    /* Rubber-stamp red for highlights, rates, tax & OT */
+    --ink-blue: #163a5f;   /* Ballpoint blue ink for user inputs */
+    --stamp-red: #b23225;  /* Rubber-stamp red for highlights, rates, tax & OT */
     --rule-line: #c8c1b0;
 }
 
@@ -113,6 +111,91 @@ h1.app-title {
     padding: 24px;
 }
 
+/* =========================================================
+   SPOON-FED HOW-TO & SAMPLE SHEET CARD
+   ========================================================= */
+.guide-box {
+    border: 1.5px dashed var(--ink-black);
+    background-color: #fffdf8;
+    margin-bottom: 20px;
+}
+
+.guide-header {
+    background-color: var(--paper-tint);
+    border-bottom: 1.5px dashed var(--ink-black);
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0.6px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.sample-btn {
+    background-color: var(--ink-blue);
+    color: #ffffff;
+    border: 1px solid var(--ink-black);
+    padding: 4px 10px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.sample-btn:hover {
+    background-color: var(--stamp-red);
+}
+
+.guide-content {
+    padding: 12px 16px;
+    font-size: 13px;
+}
+
+.guide-steps {
+    margin: 0 0 12px 0;
+    padding-left: 20px;
+    color: var(--ink-black);
+}
+
+.guide-steps li {
+    margin-bottom: 4px;
+}
+
+.guide-steps code,
+.sample-preview code {
+    background-color: var(--paper-tint);
+    border: 1px solid var(--rule-line);
+    padding: 1px 4px;
+    font-weight: bold;
+    color: var(--ink-blue);
+}
+
+.sample-preview {
+    background-color: var(--paper-tint);
+    border-left: 3px solid var(--ink-blue);
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+.sample-title {
+    font-weight: bold;
+    color: var(--ink-blue);
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+}
+
+.sample-grid div {
+    margin-bottom: 3px;
+}
+
+.sample-grid div:last-child {
+    margin-bottom: 0;
+}
+
 /* Shared rate strip at the top of the tally form */
 .rate-bar {
     border: 1.5px solid var(--ink-black);
@@ -126,12 +209,20 @@ h1.app-title {
     gap: 10px;
 }
 
-.prompt-lead {
+.rate-label-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.field-hint {
+    font-size: 12px;
     color: var(--ink-muted);
-    font-size: 13px;
-    margin: 0 0 14px 0;
-    padding-bottom: 10px;
-    border-bottom: 1px dashed var(--rule-line);
+    margin: -4px 0 12px 0;
+}
+
+.rate-label-group .field-hint {
+    margin: 0;
 }
 
 /* Ledger box for each cutoff period */
@@ -162,7 +253,7 @@ h1.app-title {
     flex-wrap: wrap;
     align-items: baseline;
     gap: 10px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
 .input-row:last-child {
