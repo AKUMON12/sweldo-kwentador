@@ -1,0 +1,282 @@
+/* 
+=========================================================
+TACTILE PAYSLIP / ACCOUNTING LEDGER THEME
+Warm bond-paper palette, crisp ink rules, zero neon glow
+========================================================= 
+*/
+:root {
+    --desk-bg: #e7e2d6;
+    --paper-bg: #fcfaf5;
+    --paper-tint: #f3efe4;
+    --ink-black: #191815;
+    --ink-muted: #5c574c;
+    --ink-blue: #163a5f;
+    /* Ballpoint blue ink for user inputs */
+    --stamp-red: #b23225;
+    /* Rubber-stamp red for highlights, rates, tax & OT */
+    --rule-line: #c8c1b0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--desk-bg);
+    /* Subtle graphing-paper crosshatch pattern */
+    background-image:
+        linear-gradient(to right, rgba(25, 24, 21, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(25, 24, 21, 0.04) 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: var(--ink-black);
+    font-family: 'Courier New', Courier, monospace;
+    margin: 0;
+    padding: 40px 16px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* Main payslip sheet with solid hard-edge offset shadow */
+.payslip-sheet {
+    width: 100%;
+    max-width: 680px;
+    background-color: var(--paper-bg);
+    border: 2px solid var(--ink-black);
+    box-shadow: 7px 7px 0px var(--ink-black);
+}
+
+/* Top document header */
+.sheet-header {
+    background-color: var(--paper-tint);
+    border-bottom: 2px solid var(--ink-black);
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.header-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.form-code {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+}
+
+/* Requested main header text */
+h1.app-title {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--ink-black);
+    letter-spacing: -0.4px;
+}
+
+/* Mechanical press-style Reset button */
+.reset-btn {
+    background-color: var(--paper-bg);
+    color: var(--ink-black);
+    border: 1.5px solid var(--ink-black);
+    padding: 7px 14px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+    box-shadow: 3px 3px 0px var(--ink-black);
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
+}
+
+.reset-btn:hover {
+    background-color: var(--stamp-red);
+    color: #ffffff;
+}
+
+.reset-btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0px 0px 0px var(--ink-black);
+}
+
+.sheet-body {
+    padding: 24px;
+}
+
+/* Shared rate strip at the top of the tally form */
+.rate-bar {
+    border: 1.5px solid var(--ink-black);
+    background-color: var(--paper-tint);
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.prompt-lead {
+    color: var(--ink-muted);
+    font-size: 13px;
+    margin: 0 0 14px 0;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--rule-line);
+}
+
+/* Ledger box for each cutoff period */
+.cutoff-box {
+    border: 1.5px solid var(--ink-black);
+    background-color: #ffffff;
+    margin-bottom: 18px;
+}
+
+.cutoff-titlebar {
+    background-color: var(--ink-black);
+    color: var(--paper-bg);
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+}
+
+.cutoff-content {
+    padding: 16px;
+}
+
+.input-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.input-row:last-child {
+    margin-bottom: 0;
+}
+
+label {
+    font-weight: bold;
+    color: var(--ink-black);
+    font-size: 14px;
+}
+
+/* Ruled ledger-line inputs */
+input {
+    background: transparent;
+    border: none;
+    border-bottom: 1.5px solid var(--ink-black);
+    color: var(--ink-blue);
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 15px;
+    font-weight: bold;
+    outline: none;
+    padding: 3px 4px;
+    border-radius: 0;
+}
+
+input:focus {
+    background-color: #eef3f8;
+    border-bottom: 2px solid var(--stamp-red);
+}
+
+input::placeholder {
+    color: #9e9788;
+    font-weight: normal;
+    font-size: 13px;
+}
+
+input[type="text"] {
+    flex: 1;
+    min-width: 210px;
+}
+
+/* Numeric inputs for Daily Rate, Tax Deduction & Overtime */
+input.short {
+    width: 110px;
+    text-align: right;
+    color: var(--stamp-red);
+}
+
+/* Perforated tear line separating inputs from payout voucher */
+.tear-line {
+    border: none;
+    border-top: 2px dashed var(--ink-black);
+    margin: 24px 0;
+}
+
+/* Bottom Pay Stub Readout */
+.output {
+    border: 2px solid var(--ink-black);
+    background-color: var(--paper-tint);
+    padding: 18px 20px;
+}
+
+.output-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-muted);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1.5px solid var(--ink-black);
+}
+
+.stamp-badge {
+    border: 1.5px solid var(--stamp-red);
+    color: var(--stamp-red);
+    padding: 1px 6px;
+    font-size: 11px;
+    letter-spacing: 1.2px;
+}
+
+.salary-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 6px 0;
+    font-size: 16px;
+    border-bottom: 1px dotted var(--rule-line);
+}
+
+.amount {
+    font-weight: bold;
+    color: var(--ink-black);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Double-underlined accounting grand total */
+.total-line {
+    margin-top: 12px;
+    padding-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink-blue);
+}
+
+.total-amount {
+    border-bottom: 3px double var(--ink-blue);
+    padding-bottom: 2px;
+    font-variant-numeric: tabular-nums;
+}
